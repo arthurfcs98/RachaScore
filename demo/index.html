@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RachaScore: proposta de UI</title>
+<meta name="claude:search" content="Protótipo clicável da proposta de interface do RachaScore, app de racha de futebol e vôlei. Compara antes e depois em telas de celular: botões maiores pro toque e um tutorial guiado que destaca cada parte da tela. Dá pra navegar nas telas de grupo, racha, presença e placar ao vivo.">
+<style>
+:root{color-scheme:dark;--bg:#0a0a0a;--card:#171717;--line:#2a2a2a;--ink:#f5f5f5;--mute:#a3a3a3;--acc:#10b981}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+header{padding:20px 16px 8px;max-width:1240px;margin:0 auto}
+h1{font-size:clamp(26px,5vw,40px);line-height:1.1;margin:0 0 6px}
+header p{margin:0;color:var(--mute);max-width:62ch}
+nav{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;max-width:1240px;margin:0 auto;scrollbar-width:none}
+nav button,.tabs button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+nav button[aria-pressed=true]{border-color:var(--acc);color:var(--acc);background:#10b98114}
+.tabs{display:flex;gap:8px;padding:0 16px 12px;max-width:1240px;margin:0 auto}
+.tabs button{flex:1;border-radius:12px;font-weight:600}
+.tabs button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#0a0a0a}
+main{display:flex;gap:28px;justify-content:center;padding:0 16px 24px;max-width:1240px;margin:0 auto}
+figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:10px}
+figcaption{font-weight:600}
+figcaption span{color:var(--mute);font-weight:400}
+.phone{width:390px;height:min(800px,calc(100svh - 120px));border:10px solid #262626;border-radius:44px;overflow:hidden;background:#000}
+iframe{width:100%;height:100%;border:0;display:block}
+.notas{max-width:860px;margin:0 auto;padding:8px 16px 40px;color:var(--mute)}
+.notas h2{color:var(--ink);font-size:20px;margin:16px 0 8px}
+.notas li{margin:6px 0}
+.notas b{color:var(--ink)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media(min-width:900px){.tabs{display:none}}
+@media(max-width:899px){
+  main{padding:0}
+  figure{width:100%}
+  figure[hidden]{display:none}
+  figcaption{display:none}
+  .phone{width:100%;height:calc(100svh - 150px);border:0;border-radius:0;border-top:1px solid var(--line)}
+  header{padding-top:14px}
+  header p{font-size:14px}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>RachaScore com botões de dedão</h1>
+  <p>O app de verdade rodando com dados de exemplo. Toque, marque pontos, confirme presença. O tutorial abre sozinho na primeira visita de cada tela e volta pelo botão <b>?</b>.</p>
+</header>
+
+<nav id="telas" aria-label="Ir pra tela"></nav>
+
+<div class="tabs" role="tablist">
+  <button role="tab" id="tab-depois" aria-selected="true">Depois</button>
+  <button role="tab" id="tab-antes" aria-selected="false">Antes</button>
+</div>
+
+<main>
+  <figure id="fig-depois">
+    <figcaption>Depois <span>· proposta</span></figcaption>
+    <div class="phone"><iframe id="depois" title="RachaScore depois" src="depois/index.html#/"></iframe></div>
+  </figure>
+  <figure id="fig-antes">
+    <figcaption>Antes <span>· como está hoje</span></figcaption>
+    <div class="phone"><iframe id="antes" title="RachaScore antes" src="antes/index.html#/"></iframe></div>
+  </figure>
+</main>
+
+<section class="notas">
+  <h2>O que mudou</h2>
+  <ul>
+    <li><b>Todo toque tem pelo menos 44px</b> (padrão Apple/Google). Antes, "Erro", motivos do ponto, cronômetro, presença e "voltar" tinham 20 a 30px.</li>
+    <li><b>Placar pensado pra beira da quadra:</b> botão do jogador maior com nome curto ("Bruno L."), motivos em botões grandes, cartão num botão só que abre amarelo/vermelho, placar em 60px e o "Salvando…" não empurra mais os botões.</li>
+    <li><b>Campos com 16px:</b> o iPhone para de dar zoom quando você toca num campo.</li>
+    <li><b>Atalhos com ícone e dica</b> ("Presença · Quem vai jogar") nas telas de grupo e racha.</li>
+    <li><b>Tempo de jogo:</b> o cronômetro vale também pro vôlei, começa sozinho no primeiro ponto (ou no Iniciar) e o tempo fica salvo quando a partida acaba. A lista de partidas mostra a duração e as estatísticas do racha mostram tempo médio, mais longa, mais curta e total. Teste no Placar vôlei: marque um ponto e veja o cronômetro andar.</li>
+    <li><b>Tutorial guiado</b> no início, grupo, racha e placar: destaca cada parte, explica em uma frase e segue a ordem do dia de jogo.</li>
+    <li>Mesmas telas, mesmas cores e mesma ordem: nada de fluxo novo pra reaprender. Sem mudança no banco.</li>
+  </ul>
+  <p>Dados de exemplo, sem servidor: o que você marca some ao recarregar.</p>
+</section>
+
+<script>
+{
+  const telas = [
+    ['Início', '/'],
+    ['Grupo', '/grupos/g1'],
+    ['Racha', '/grupos/g1/rachas/r1'],
+    ['Presença', '/grupos/g1/rachas/r1/presenca'],
+    ['Placar vôlei', '/grupos/g1/rachas/r1/partidas/p2'],
+    ['Placar futebol', '/grupos/g1/rachas/r3/partidas/p4'],
+    ['Times', '/grupos/g1/rachas/r1/times'],
+    ['Partidas', '/grupos/g1/rachas/r1/partidas'],
+    ['Estatísticas', '/grupos/g1/rachas/r1/estatisticas'],
+    ['Membros', '/grupos/g1/membros'],
+  ]
+  const nav = document.getElementById('telas')
+  nav.innerHTML = telas.map(([n, r], i) => `<button data-r="${r}" aria-pressed="${i === 0}">${n}</button>`).join('')
+  const frames = ['depois', 'antes'].map((id) => document.getElementById(id))
+  nav.addEventListener('click', (e) => {
+    const b = e.target.closest('button')
+    if (!b) return
+    for (const x of nav.children) x.setAttribute('aria-pressed', x === b)
+    for (const f of frames) {
+      try { f.contentWindow.location.hash = b.dataset.r }
+      catch { f.src = f.src.split('#')[0] + '#' + b.dataset.r }
+    }
+  })
+  const mostrar = (qual) => {
+    for (const v of ['depois', 'antes']) {
+      document.getElementById('tab-' + v).setAttribute('aria-selected', v === qual)
+      document.getElementById('fig-' + v).hidden = v !== qual && matchMedia('(max-width: 899px)').matches
+    }
+  }
+  document.getElementById('tab-depois').onclick = () => mostrar('depois')
+  document.getElementById('tab-antes').onclick = () => mostrar('antes')
+  matchMedia('(max-width: 899px)').addEventListener('change', () => mostrar(document.querySelector('.tabs [aria-selected=true]').id.slice(4)))
+  mostrar('depois')
+}
+</script>
+</body>
+</html>
